@@ -108,12 +108,16 @@ Both the MCP server and the API enforce Cognito authentication.
 
 ## Running
 
-The `rat` CLI is built from `packages/rat`. The release binary lands at `packages/rat/target/release/rat`.
+Prebuilt `rat` binaries are not distributed (aws-samples policy), so build the
+CLI from source.
 
 ```sh
-# Build
-cargo build --release --manifest-path packages/rat/Cargo.toml
+cd packages/rat
+cargo build --release -p rat-cli
+# binary: target/release/rat
 ```
+
+See [docs/BUILD.md](./docs/BUILD.md) for prerequisites and detailed build steps.
 
 ### Infrastructure deployment
 
