@@ -22,7 +22,7 @@
     "@solidjs/router": "^0.16.1",
     "@types/prismjs": "^1.26.6",
     "aws-cdk": "2.1113.0",
-    "aws-cdk-lib": "2.244.0",
+    "aws-cdk-lib": "2.260.0",
     "cargo-lambda-cdk": "^0.0.36",
     "clsx": "^2.1.1",
     "constructs": "10.6.0",
