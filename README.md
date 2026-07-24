@@ -147,7 +147,16 @@ rat configure
 
 `rat configure` prompts for AWS Region, Cognito Domain, App Client ID, Identity Pool ID, and User Pool ID. Use the values from your CDK deployment outputs.
 
-![rat configure](./docs/configure.gif)
+```
+> rat configure
+Configuring profile: default
+✔ AWS Region · <region>
+✔ Cognito Domain · <your-domain>.auth.<region>.amazoncognito.com
+✔ Cognito App Client ID · <app-client-id>
+✔ Cognito Identity Pool ID · <region>:<identity-pool-id>
+✔ Cognito User Pool ID · <region>_<user-pool-id>
+Configuration saved to ~/.config/rat/config.toml
+```
 
 To keep multiple profiles, pass `--profile <name>` to any command (default: `default`).
 
@@ -155,7 +164,14 @@ To keep multiple profiles, pass `--profile <name>` to any command (default: `def
 # 2. Log in via Cognito (browser-based OIDC PKCE)
 rat login
 ```
-![rat login](./docs/login.gif)
+
+```
+> rat login
+Logging in (profile: default)...
+Opening browser for authentication...
+URL: https://<your-domain>.auth.<region>.amazoncognito.com/oauth2/authorize?response_type=code&client_id=<app-client-id>&redirect_uri=http%3A%2F%2Flocalhost%3A9876%2Fcallback&scope=openid%20profile%20email&code_challenge=<challenge>&code_challenge_method=S256
+Login successful. Credentials saved.
+```
 
 ```sh
 # 3. Initialize the database schema (required once after first CDK deployment)
@@ -175,7 +191,16 @@ rat ingest .
 # Force full re-index regardless of state
 rat ingest . --force
 ```
-![rat ingest](./docs/ingest.gif)
+
+```
+> rat ingest .
+[1/92] packages/frontend/src/components/ResultsTable.tsx
+[2/92] packages/frontend/src/lib/api.ts
+...
+[92/92] vitest.workspace.ts
+395 chunks from 92 files sent.
+Finalizing repo state at <tree-hash> (generating description from README)...
+```
 
 To exclude files from indexing, create a `.ratignore` file in the repository root. The format is the same as `.gitignore`.
 
@@ -188,13 +213,28 @@ To exclude files from indexing, create a `.ratignore` file in the repository roo
 # List indexed repos
 rat list
 ```
-![rat list](./docs/list.gif)
+
+```
+REPO_ID                                      BRANCH   COMMIT     FILES   SNIPPETS
+github.com/aws-samples/bedrock-chat          v3       a3a09067   265     1555
+Bedrock Chat is a multilingual generative AI platform powered by Amazon Bedrock...
+
+github.com/aws-samples/sample-aws-idp-pipeline   main   18be4672   489    2703
+This repository is an AI-powered Intelligent Document Processing (IDP) platform...
+```
 
 ```sh
 # Check SQS queue status
 rat status
 ```
-![rat status](./docs/status.gif)
+
+```
+> rat status
+Queue: https://sqs.<region>.amazonaws.com/<account-id>/<queue-name>
+  Visible   : 430
+  In-flight : 6
+  Delayed   : 0
+```
 
 ```sh
 # Search code snippets (default scope=code)
@@ -209,7 +249,20 @@ rat search "retry logic" --repo-id git@gitlab.example.com:team/my-service.git
 # Purge all data for a repo
 rat purge <repo_id>
 ```
-![rat search](./docs/search.gif) 
+
+```
+> rat search "sqs cdk"
+// WebSocket Message Queue
+const websocketMessageQueue = new Queue(this, 'WebsocketMessageQueue', {
+  queueName: 'idp-v2-websocket-message-queue',
+  visibilityTimeout: Duration.minutes(5),
+  deadLetterQueue: {
+    queue: websocketMessageDlq,
+    maxReceiveCount: 3,
+  },
+});
+...
+```
 
 
 ### Preview tree-sitter chunking
